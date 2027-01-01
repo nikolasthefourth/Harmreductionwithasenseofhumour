@@ -1,0 +1,72 @@
+/* HARM REDUCTION (WITH A SENSE OF HUMOUR)
+   Shared website design system · V1.0
+   Keep page-specific layout styles in their individual HTML files. */
+:root {
+  --black: #202020;
+  --white: #FAF8F3;
+  --yellow: #F4D12E;
+  --blue: #285BC3;
+  --green: #319657;
+  --red: #DC443B;
+  --pink: #EA73AA;
+  --orange: #F28B38;
+  --line: #d9d2c4;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Georgia, serif;
+  --page-width: 960px;
+  --icon-small: 18px;
+  --icon-medium: 32px;
+  --icon-control: 20px;
+  --brand-stripe: linear-gradient(90deg, var(--yellow) 0 16.66%, var(--blue) 16.66% 33.33%, var(--green) 33.33% 50%, var(--red) 50% 66.66%, var(--pink) 66.66% 83.33%, var(--orange) 83.33%);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--black); background: var(--white); font-family: var(--font-body); line-height: 1.5; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--black); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 32px, var(--page-width)); margin-inline: auto; }
+.eyebrow { font-size: 10px; letter-spacing: .19em; text-transform: uppercase; font-weight: 900; margin: 0 0 10px; }
+.skip { position: absolute; left: 10px; top: -100px; background: var(--yellow); padding: 10px; z-index: 10; }
+.skip:focus { top: 10px; }
+
+/* Shared header and footer. The matching markup lives in site.js. */
+.stripe { height: 8px; background: var(--brand-stripe); }
+.masthead { display: grid; justify-items: center; padding: 20px 16px 16px; }
+.logo { width: clamp(205px, 54vw, 285px); height: auto; display: block; }
+.nav { background: var(--black); color: var(--white); display: flex; justify-content: center; gap: clamp(18px, 5vw, 52px); padding: 11px 12px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.nav a { text-decoration: none; min-height: 24px; display: flex; align-items: center; }
+.nav a:focus-visible { outline-color: var(--yellow); }
+.site-endnote { text-align: center; padding: 18px 0 0; font-size: 12px; }
+.site-endnote p { max-width: 650px; margin: 0 auto 8px; }
+.site-endnote .version { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+.foot { padding: 12px 0 26px; text-align: center; }
+.footer-return { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 10px 22px; border: 2px solid var(--black); border-radius: 6px; background: var(--yellow); color: var(--black); font-size: 13px; font-weight: 800; text-decoration: none; box-shadow: 2px 2px 0 var(--black); }
+.footer-return:hover { background: var(--white); }
+
+/* Official mini icons. The SVG files are in icons/ at the site root. */
+img.hr-icon { display: inline-block; width: var(--icon-small); height: var(--icon-small); max-width: none; object-fit: contain; vertical-align: -.18em; flex: 0 0 auto; border: 0; border-radius: 0; box-shadow: none; }
+img.hr-icon.hr-icon--medium { width: var(--icon-medium); height: var(--icon-medium); }
+img.hr-icon.hr-icon--control { width: var(--icon-control); height: var(--icon-control); }
+.hr-player-button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.hr-pause-icon { display: inline-block; width: var(--icon-control); height: var(--icon-control); flex: 0 0 auto; background: linear-gradient(to right, transparent 17%, var(--black) 17% 40%, transparent 40% 60%, var(--black) 60% 83%, transparent 83%); }
+.hr-disclosure { display: flex; justify-content: space-between; align-items: center; gap: 8px; list-style: none; min-height: 32px; }
+.hr-disclosure::-webkit-details-marker { display: none; }
+.hr-disclosure::marker { content: ''; }
+.hr-disclosure::after, .hr-disclosure-icon { content: ''; display: block; flex: 0 0 var(--icon-small); width: var(--icon-small); height: var(--icon-small); background: url("icons/hr-icon-down.svg") center / contain no-repeat; }
+details[open] > summary.hr-disclosure::after, details[open] > summary .hr-disclosure-icon { background-image: url("icons/hr-icon-up.svg"); }
+summary .hr-disclosure-icon { justify-self: center; }
+
+@media (min-width: 650px) { .masthead { padding: 25px 16px; } }
+@media (max-width: 350px) { .wrap { width: calc(100% - 24px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Common compact music controls; each player retains its own audio logic. */
+.music-control-set { display: flex; gap: 5px; flex: 0 0 auto; align-items: center; }
+.music-toggle, .music-stop { width: 44px; height: 44px; border: 2px solid var(--black); border-radius: 6px; background: var(--yellow); color: var(--black); display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 2px 2px 0 var(--black); }
+.music-toggle:disabled, .music-stop:disabled { background: #ded9cf; color: #69655f; border-color: #827d74; box-shadow: none; cursor: default; }
+.music-toggle:disabled .hr-icon, .music-stop:disabled .hr-icon { opacity: .55; }
+.music-toggle .pause-icon, .music-toggle[data-playing="true"] .play-icon { display: none; }
+.music-toggle[data-playing="true"] .pause-icon { display: block; }
+.music-toggle .pause-icon { height: 16px; }
