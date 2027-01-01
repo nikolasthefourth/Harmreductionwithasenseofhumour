@@ -15,6 +15,86 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* V0.3.9: uniform accessible reminder disclosures */ .reminder-feature summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:44px;padding:4px 2px}.reminder-feature summary::-webkit-details-marker{display:none}.reminder-feature summary::marker{content:''}.reminder-feature .reminder-reading{padding:0 2px 5px}.reminder-feature .reminder-reading h3{margin:10px 0 8px}
 
+
+/* Same-page, full-resolution reminder-card viewer */
+.card-image-link { cursor: zoom-in; }
+html.reminder-viewer-open { overflow: hidden; }
+.reminder-viewer {
+  box-sizing: border-box;
+  width: min(96vw, 1536px);
+  max-width: calc(100% - 16px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--black);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  overflow: hidden;
+}
+.reminder-viewer:not([open]) { display: none; }
+.reminder-viewer[open] { display: flex; flex-direction: column; }
+.reminder-viewer::backdrop { background: rgba(32,32,32,.84); }
+.reminder-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 8px 10px;
+  flex: 0 0 auto;
+  border-bottom: 2px solid var(--black);
+}
+.reminder-viewer-title {
+  font: 900 clamp(13px,3.5vw,17px)/1.15 var(--font-heading);
+  margin: 0;
+  min-width: 0;
+}
+.reminder-viewer-actions { display: flex; align-items: center; gap: 6px; }
+.reminder-viewer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 44px;
+  font: 800 12px/1.15 var(--font-body);
+  padding: 7px 9px;
+  border: 2px solid var(--black);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+.reminder-viewer-close { background: var(--yellow); box-shadow: 2px 2px 0 var(--black); }
+.reminder-viewer-stage {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--black);
+}
+.reminder-viewer-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 70px);
+  max-height: calc(94dvh - 70px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.reminder-viewer-stage.is-actual-size .reminder-viewer-image {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.reminder-viewer-stage:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+@media (max-width: 360px) {
+  .reminder-viewer-toolbar { padding: 6px; gap: 5px; }
+  .reminder-viewer-button { padding-inline: 6px; }
+}
+
 </style>
 </head>
 <body>
@@ -23,14 +103,15 @@
 <h2>The Fool’s Little Reminders for Being Human</h2>
 <article class="library-entry reminder-feature reminder-introduction" id="card-00">
   <p class="eyebrow">Card 00 / Introduction</p>
-  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-00.PNG" aria-label="Open Card 00 at full size" target="_blank" rel="noopener"><img src="downloads/reminder-cards/reminder-card-00.PNG" alt="Card 00: The Fool’s Little Reminders for Being Human." fetchpriority="high" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
+  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-00.PNG" aria-label="Open Card 00 at full size" aria-haspopup="dialog" aria-controls="reminder-viewer"><img src="downloads/reminder-cards/reminder-card-00.PNG" alt="Card 00: Life is complicated." fetchpriority="high" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
   <details>
     <summary class="hr-disclosure">Read the reminder</summary>
     <div class="reminder-reading">
-      <h3>Little Reminders for Being Human</h3>
-      <p><em>From the desk of Fact Check the Fool</em></p>
-      <p>Life is complicated. People are complicated. And our brains have a remarkable talent for making everything even more complicated.</p>
-      <p>These are little observations, not instructions for being good at being human. Take what helps. Question what doesn’t.</p>
+      <h3>Life is complicated.</h3>
+      <p><strong>People are complicated.</strong></p>
+      <p>And our brains have a remarkable talent for making everything even more complicated.</p>
+      <p>These are little observations, not instructions for being good at being human.</p>
+      <p><em>Take what helps. Question what doesn’t.</em></p>
       <p><strong>You’re welcome here.</strong></p>
     </div>
   </details>
@@ -40,52 +121,52 @@
 <div class="reminder-grid">
 <article class="library-entry reminder-feature" id="card-01">
   <p class="eyebrow">Card 01</p>
-  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-01.PNG" aria-label="Open Card 01 at full size" target="_blank" rel="noopener"><img src="downloads/reminder-cards/reminder-card-01.PNG" alt="Card 01: Let Go of Common Sense." loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
+  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-01.PNG" aria-label="Open Card 01 at full size" aria-haspopup="dialog" aria-controls="reminder-viewer"><img src="downloads/reminder-cards/reminder-card-01.PNG" alt="Card 01: Let Go of Common Sense!" loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
   <details>
     <summary class="hr-disclosure">Read the reminder</summary>
     <div class="reminder-reading">
-      <h3>Let Go of Common Sense</h3>
-      <p><strong>What&#x27;s common to you isn&#x27;t necessarily common to everyone else.</strong></p>
-      <p><strong>A Little Perspective:</strong> What seems obvious to one person may be completely unfamiliar to another. We don&#x27;t all have the same experiences, knowledge, or expectations. Familiarity isn&#x27;t the same as universality.</p>
-      <p><strong>Something to Consider:</strong> Am I explaining what I expect, or simply expecting somebody else to know?</p>
+      <h3>Let Go of Common Sense!</h3>
+      <p><strong>What’s common to you isn’t necessarily common to everyone else.</strong></p>
+      <p><strong>A Gentle Perspective:</strong> We’re not all working with the same experiences, information, or expectations. What seems obvious to you may be completely unfamiliar to someone else. Our “common sense” is shaped by where we’ve been, what we’ve learned, and what we’ve had access to.</p>
+      <p><strong>Something to Consider:</strong> “Have I explained what I expect, or have I simply expected them to know?”</p>
     </div>
   </details>
 </article>
 <article class="library-entry reminder-feature" id="card-02">
   <p class="eyebrow">Card 02</p>
-  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-02.PNG" aria-label="Open Card 02 at full size" target="_blank" rel="noopener"><img src="downloads/reminder-cards/reminder-card-02.PNG" alt="Card 02: Other People Exist!." loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
+  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-02.PNG" aria-label="Open Card 02 at full size" aria-haspopup="dialog" aria-controls="reminder-viewer"><img src="downloads/reminder-cards/reminder-card-02.PNG" alt="Card 02: Other People Exist!" loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
   <details>
     <summary class="hr-disclosure">Read the reminder</summary>
     <div class="reminder-reading">
       <h3>Other People Exist!</h3>
-      <p><strong>When you leave your house, you&#x27;re not the only person participating in society today.</strong></p>
-      <p><strong>A Little Perspective:</strong> Everybody else has somewhere to be, something to consider, or a life you know very little about. Your experience matters, and so does theirs.</p>
+      <p><strong>When you leave your house, you’re not the only person.</strong></p>
+      <p><strong>A Gentle Perspective:</strong> Everybody else has somewhere to be, something to consider, or a life you know very little about. Your experience matters, and so does theirs.</p>
       <p><strong>Something to Consider:</strong> What might be happening outside my own point of view?</p>
     </div>
   </details>
 </article>
 <article class="library-entry reminder-feature" id="card-03">
   <p class="eyebrow">Card 03</p>
-  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-03.PNG" aria-label="Open Card 03 at full size" target="_blank" rel="noopener"><img src="downloads/reminder-cards/reminder-card-03.PNG" alt="Card 03: Always? Never? Every Time?." loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
+  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-03.PNG" aria-label="Open Card 03 at full size" aria-haspopup="dialog" aria-controls="reminder-viewer"><img src="downloads/reminder-cards/reminder-card-03.PNG" alt="Card 03: Always? Never? Every Time?" loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
   <details>
     <summary class="hr-disclosure">Read the reminder</summary>
     <div class="reminder-reading">
       <h3>Always? Never? Every Time?</h3>
       <p><strong>Absolutes make excellent headlines, but do they tell the whole story?</strong></p>
-      <p><strong>A Little Perspective:</strong> Words like always, never, everyone, and nothing can make an experience sound bigger or more permanent than it is. Sometimes they&#x27;re accurate. Sometimes they&#x27;re worth checking.</p>
+      <p><strong>A Gentle Perspective:</strong> Words like always, never, everyone, and nothing can make an experience sound bigger or more permanent than it is. Sometimes they’re accurate. Sometimes they’re worth checking.</p>
       <p><strong>Something to Consider:</strong> Is this really always true, or does it just feel that way right now?</p>
     </div>
   </details>
 </article>
 <article class="library-entry reminder-feature" id="card-04">
   <p class="eyebrow">Card 04</p>
-  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-04.PNG" aria-label="Open Card 04 at full size" target="_blank" rel="noopener"><img src="downloads/reminder-cards/reminder-card-04.PNG" alt="Card 04: Who Wrote the Rulebook?." loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
+  <figure><a class="card-image-link" href="downloads/reminder-cards/reminder-card-04.PNG" aria-label="Open Card 04 at full size" aria-haspopup="dialog" aria-controls="reminder-viewer"><img src="downloads/reminder-cards/reminder-card-04.PNG" alt="Card 04: Who Wrote the Rulebook?" loading="lazy" decoding="async"/></a><figcaption>Tap the card to view it at full size.</figcaption></figure>
   <details>
     <summary class="hr-disclosure">Read the reminder</summary>
     <div class="reminder-reading">
       <h3>Who Wrote the Rulebook?</h3>
       <p><strong>Should, could, would, must... according to whom?</strong></p>
-      <p><strong>A Little Perspective:</strong> Some expectations help us live together. Others come from habits, assumptions, or imaginary deadlines. Before treating an expectation as a rule, it&#x27;s worth considering where it came from.</p>
+      <p><strong>A Gentle Perspective:</strong> Some expectations help us live together. Others come from habits, assumptions, or imaginary deadlines. Before treating an expectation as a rule, it’s worth considering where it came from.</p>
       <p><strong>Something to Consider:</strong> Whose rule am I following, and does it actually make sense here?</p>
     </div>
   </details>
@@ -109,4 +190,80 @@
 <div class="library-empty"><p>More reminder cards coming soon.</p></div>
 </section>
 </div></section></main><div data-hr-footer><footer><div class="site-endnote wrap"><p>Educational content, not a substitute for professional medical or mental health care.</p><p class="version">© 2026 NIKOLAS IV</p></div><div class="foot wrap"><a class="footer-return" href="#site-top">Return to top <img class="hr-icon" src="icons/hr-icon-up.svg" alt="" width="18" height="18"></a></div><div class="stripe"></div></footer></div>
+
+<!-- A single reusable image viewer serves every reminder card. -->
+<dialog id="reminder-viewer" class="reminder-viewer" aria-labelledby="reminder-viewer-title">
+  <div class="reminder-viewer-toolbar">
+    <h2 id="reminder-viewer-title" class="reminder-viewer-title">Reminder card</h2>
+    <div class="reminder-viewer-actions">
+      <button type="button" id="reminder-viewer-zoom" class="reminder-viewer-button" aria-pressed="false">Actual size</button>
+      <button type="button" id="reminder-viewer-close" class="reminder-viewer-button reminder-viewer-close" autofocus>Close &times;</button>
+    </div>
+  </div>
+  <div id="reminder-viewer-stage" class="reminder-viewer-stage" tabindex="0" aria-label="Reminder card image">
+    <img id="reminder-viewer-image" class="reminder-viewer-image" alt="" decoding="async">
+  </div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('reminder-viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;
+
+  const image = document.getElementById('reminder-viewer-image');
+  const title = document.getElementById('reminder-viewer-title');
+  const stage = document.getElementById('reminder-viewer-stage');
+  const zoom = document.getElementById('reminder-viewer-zoom');
+  const close = document.getElementById('reminder-viewer-close');
+  let opener = null;
+
+  function setActualSize(actual) {
+    stage.classList.toggle('is-actual-size', actual);
+    zoom.setAttribute('aria-pressed', String(actual));
+    zoom.textContent = actual ? 'Fit to screen' : 'Actual size';
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.card-image-link');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const thumbnail = link.querySelector('img');
+    if (!thumbnail) return;
+    event.preventDefault();
+    if (viewer.open) return;
+    opener = link;
+    title.textContent = thumbnail.alt.split(':')[0] || 'Reminder card';
+    image.alt = thumbnail.alt;
+    image.src = link.href;
+    setActualSize(false);
+    viewer.showModal();
+    document.documentElement.classList.add('reminder-viewer-open');
+    close.focus({preventScroll: true});
+  });
+
+  zoom.addEventListener('click', () => {
+    setActualSize(!stage.classList.contains('is-actual-size'));
+  });
+
+  close.addEventListener('click', () => viewer.close());
+
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const bounds = viewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+  });
+
+  // Also runs when Escape dismisses the native dialog.
+  viewer.addEventListener('close', () => {
+    document.documentElement.classList.remove('reminder-viewer-open');
+    setActualSize(false);
+    image.removeAttribute('src');
+    if (opener) opener.focus({preventScroll: true});
+    opener = null;
+  });
+})();
+</script>
+
 </body></html>
